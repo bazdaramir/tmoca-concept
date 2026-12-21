@@ -12,7 +12,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const N = ART.length;
 // فنر میرا با سرعت اولیه‌ی صفر، به‌صورت تابع easing
 const spring = (z = 0.8, w = 9) => { const d = w * Math.sqrt(1 - z * z); const f = t => 1 - Math.exp(-z * w * t) * (Math.cos(d * t) + z * w / d * Math.sin(d * t)); const e = f(1); return t => t <= 0 ? 0 : t >= 1 ? 1 : f(t) + (1 - e) * t * t * t; };
-const SPRING = spring(0.82, 9.5);
+const SPRING = spring(0.96, 9.5);
 
 /* ---------- رندرر ---------- */
 const stage = $('#stage'); let renderer;
@@ -51,13 +51,15 @@ const pose = { pos: new THREE.Vector3(), yaw: 0, pitch: 0, x: 0, dist: 0 };
 function aim(from, x, y, z) { const dx = x - from.x, dy = y - from.y, dz = z - from.z; return [Math.atan2(-dx, -dz), Math.atan2(dy, Math.hypot(dx, dz))]; }
 function pathPose(p) {
   const u = P2U(p), th = thetaAt(u); path.getPointAt(u, pose.pos); pose.pos.y += EYE; pose.dist = u * LEN;
-  const x = clamp(gazeX(th), 0, N - 1); pose.x = x;
-  const k = 0.8, gx = x - k * Math.sin(TAU * x) / TAU, tg = TH1 + STEP * gx;    // نگاه کمی روی هر تابلو می‌ماند
+  const x = gazeX(th); pose.x = clamp(x, 0, N - 1);
+  // نگاه با سرعت تقریبا ثابت روی دیوار سر می‌خورد؛ نزدیک هر تابلو فقط کمی آرام می‌شود
+  const k = 0.22, gx = x - k * Math.sin(TAU * x) / TAU, tg = TH1 + STEP * gx;
   let [yaw, pitch] = aim(pose.pos, Math.cos(tg) * RO, FY(tg) + 1.62, Math.sin(tg) * RO);
-  const w = smooth(0.765, 0.875, p);
-  if (w > 0) { const [y2, p2] = aim(pose.pos, 0, POOL_Y, 0); yaw += ang(yaw, y2) * w; pitch = lerp(pitch, Math.max(p2, -0.5), w); pitch = lerp(pitch, 61 * DEG, smooth(0.885, 0.99, p)); }
+  const w = smooth(0.762, 0.94, p);
+  if (w > 0) { const [y2, p2] = aim(pose.pos, 0, POOL_Y, 0); let t = ang(yaw, y2); if (t > 0) t -= TAU; yaw += t * w;   // همیشه از سمت جلو می‌چرخد، نه از پشت سر
+    pitch = lerp(pitch, Math.max(p2, -0.5), w); pitch = lerp(pitch, 61 * DEG, smooth(0.88, 1, p)); }
   // در شروع، تابلو کنار می‌رود تا جای نام موزه باز باشد
-  const h0 = 1 - smooth(0, 0.06, p); if (camera.aspect > 1) yaw -= 0.27 * h0; else pitch -= 0.1 * h0;
+  const h0 = 1 - smooth(0, 0.16, p); if (camera.aspect > 1) yaw -= 0.27 * h0; else pitch -= 0.1 * h0;
   pose.yaw = yaw; pose.pitch = pitch;
 }
 
@@ -89,7 +91,15 @@ document.fonts.load('700 40px Vazirmatn', 'موزه').catch(() => {}).then(() =>
 
 /* ---------- اسکرول ---------- */
 const walk = $('#walk');
-gsap.to(S, { p: 1, ease: 'none', scrollTrigger: { trigger: walk, start: 'top top', end: 'bottom bottom', scrub: reduced.matches ? 0.01 : 0.9 } });
+const track = ScrollTrigger.create({ trigger: walk, start: 'top top', end: 'bottom bottom' });
+// دوربین با فنر میرای بحرانی دنبال اسکرول می‌آید: سرعت همیشه پیوسته است، پس تک‌های چرخ موس و انگشت حس نمی‌شوند.
+// حل دقیق معادله است و به نرخ فریم وابسته نیست.
+const GLIDE = 5.2; let vel = 0;
+function follow(dt) {
+  const to = track.progress; if (reduced.matches) { S.p = to; vel = 0; return; }
+  const x = S.p - to, c = vel + GLIDE * x, e = Math.exp(-GLIDE * dt); S.p = clamp(to + (x + c * dt) * e); vel = (vel - GLIDE * c * dt) * e;
+  if (Math.abs(S.p - to) < 1e-5 && Math.abs(vel) < 1e-4) { S.p = to; vel = 0; }
+}
 const scrollOf = p => { const r = walk.offsetTop, h = walk.offsetHeight - innerHeight; return r + h * p; };
 let visible = true; new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(walk);
 const site = $('#site'), paper = () => root.classList.toggle('on-paper', site.getBoundingClientRect().top < innerHeight * 0.55); addEventListener('scroll', paper, { passive: true }); addEventListener('resize', paper); paper();
@@ -139,7 +149,7 @@ $('#back').addEventListener('click', close);
 /* ---------- دکمه‌ها ---------- */
 const menuOpen = () => root.classList.contains('menu-open');
 $('#sound').addEventListener('click', e => { const on = sound.toggle(), b = e.currentTarget; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'خاموش کردن صدا' : 'روشن کردن صدا'); });
-function jump(p, then) { if (S.i >= 0) close(); blink(() => { scrollTo(0, scrollOf(p)); ScrollTrigger.update(); const st = ScrollTrigger.getAll()[0]; st.getTween?.()?.progress(1); S.p = p; then?.(); }); }
+function jump(p, then) { if (S.i >= 0) close(); blink(() => { scrollTo(0, scrollOf(p)); ScrollTrigger.update(); S.p = track.progress; vel = 0; then?.(); }); }
 function restart() { jump(0, () => { gsap.fromTo(S, { intro: 0 }, { intro: 1, duration: 2, ease: 'expo.out', delay: 0.3 }); }); }
 $('#restart').addEventListener('click', restart); document.querySelectorAll('[data-top]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); restart(); }));
 document.querySelectorAll('[data-art]').forEach(b => b.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const i = +b.dataset.art; jump(P_ART[i], () => gsap.delayedCall(0.5, () => { if (S.i < 0) open(i); })); }));
@@ -155,17 +165,14 @@ addEventListener('keydown', e => {
 // چراغ هر تابلو تابع خالص جای نگاه است؛ برای همین اسکرول به عقب دقیقا همان را برعکس پخش می‌کند
 const flick = t => t <= 0 ? 0 : t >= 1 ? 1 : t < 0.22 ? 0.75 * t / 0.22 : t < 0.42 ? 0.75 - 0.5 * (t - 0.22) / 0.2 : 0.25 + 0.75 * smooth(0.42, 1, t);
 function level(i, x, p) { if (i === 0 && x < 0.001) return flick((S.intro - 0.25) / 0.5); const d = i - x; return d > 0 ? flick((0.95 - d) / 0.12) : 1 - smooth(1.0, 1.5, -d); }
-const hero = $('#hero'), line = $('#progress i'), fadeEl = $('#fade'); let hudOn = -2, foot = 0, prevDist = 0, speed = 0; const lit = ART.map(() => false), warm = new THREE.Color('#fff1dc'), q0 = new THREE.Quaternion();
+const hero = $('#hero'), line = $('#progress i'), fadeEl = $('#fade'); let hudOn = -2; const lit = ART.map(() => false), warm = new THREE.Color('#fff1dc'), q0 = new THREE.Quaternion();
 function frame(time, dtms) {
-  const dt = Math.min(dtms, 100) / 1000, s = S, p = s.p; if (!reduced.matches) U.uTime.value += dt; else U.uTime.value = 3;
+  const dt = Math.min(dtms, 100) / 1000, s = S; follow(dt); const p = s.p; if (!reduced.matches) U.uTime.value += dt; else U.uTime.value = 3;
   if (!visible) return;
   // دوربین
-  pathPose(p); const d = pose.dist, v = Math.abs(d - prevDist) / Math.max(dt, 1e-3); speed += (Math.min(v, 6) - speed) * (1 - Math.exp(-dt * 6)); prevDist = d;
-  const bob = reduced.matches ? 0 : clamp(speed / 1.2) * (1 - s.focus);
-  camera.position.copy(pose.pos); camera.position.y += Math.sin(d / 0.74 * TAU) * 0.016 * bob; e1.set(pose.pitch, pose.yaw, Math.sin(d / 1.48 * TAU) * 0.0035 * bob); camera.quaternion.setFromEuler(e1);
+  pathPose(p); camera.position.copy(pose.pos); e1.set(pose.pitch, pose.yaw, 0); camera.quaternion.setFromEuler(e1);
   const fi = S.i; if (s.focus > 0 && fi >= 0) { focusPose(fi); q0.copy(camera.quaternion); camera.position.lerp(fpos, s.focus); camera.quaternion.slerpQuaternions(q0, fq, s.focus); }
   camera.updateMatrixWorld();
-  const st = Math.floor(d / 0.74); if (st !== foot) { if (speed > 0.15 && speed < 5.5 && s.focus < 0.1) sound.step(st); foot = st; }
   // چراغ‌ها
   const x = pose.x, dim = 1 - smooth(0.8, 0.9, p) * 0.8;
   G.pictures.forEach((P, i) => {
@@ -190,4 +197,4 @@ function frame(time, dtms) {
 gsap.ticker.lagSmoothing(0); gsap.ticker.add(frame);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 gsap.to(S, { intro: 1, duration: 2.4, ease: 'expo.out', delay: 0.5 });
-window.__museum = { S, pose, camera, G, P_ART, renderer, scrollOf, open, close, ready: Promise.all([...ready, G.surfaces]) };
+window.__museum = { S, pose, pathPose, camera, G, P_ART, renderer, scrollOf, open, close, ready: Promise.all([...ready, G.surfaces]) };

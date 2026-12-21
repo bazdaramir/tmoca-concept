@@ -29,7 +29,6 @@ function hit(freq, q, dur, gain, type = 'bandpass', rev = 0.5) {
 export const sound = {
   get on() { return on; },
   toggle() { if (!ctx) init(); on = !on; ctx.resume(); master.gain.setTargetAtTime(on ? 0.8 : 0, ctx.currentTime, 0.12); return on; },
-  step(k) { const v = 0.9 + Math.random() * 0.2; hit(150 * v, 0.9, 0.12, k % 2 ? 1.1 : 0.95, 'lowpass', 0.6); hit(1500 * v, 1.2, 0.035, 0.13, 'bandpass', 0.7); },
   click() { hit(2600, 2.5, 0.022, 0.9, 'bandpass', 0.35); hit(420, 3, 0.05, 0.5, 'bandpass', 0.35); },
   water(v) { if (ctx) water.gain.setTargetAtTime(v * 0.16, ctx.currentTime, 0.3); },
 };

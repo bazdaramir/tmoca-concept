@@ -70,6 +70,8 @@ vec3 atrium(vec3 P,vec3 N){
   if(uAtr<.002) return vec3(0.);
   vec3 L=vec3(0.,${POOL_Y.toFixed(3)},0.)-P; float d=length(L); L/=d;
   vec2 uv=-L.xz/(-L.y+.32)*7.+20.;
+  // روی سطح‌های شعاعی (انتهای دیوار، پهلوی ستون‌ها) نقش آب تک‌بعدی و کشیده می‌شد؛ ارتفاع را بعد دوم می‌گیریم
+  vec2 rd=normalize(P.xz+1e-4); uv+=vec2(-rd.y,rd.x)*P.y*2.2*(1.-abs(N.y))*(1.-smoothstep(.1,.7,abs(dot(rd,N.xz))));
   float lam=clamp(dot(N,L)*1.1+.2,0.,1.);
   float c=caustic(mod(uv,6.2832)-250.,uTime*.55+4.)*smoothstep(.02,.42,-L.y)*step(N.y,.6);
   float r=length(P.xz), m=mix(.3,1.,smoothstep(6.6,4.4,r));

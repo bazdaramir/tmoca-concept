@@ -25,7 +25,7 @@ function shell({ file, title, desc, body, home = false, head = '' }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(title)} | موزه هنرهای معاصر تهران (کانسپت غیررسمی بلونا)</title>
+<title>${esc(title)} | بازسازی سایت موزه هنرهای معاصر تهران</title>
 <meta name="description" content="${esc(clip(desc, 155))}">
 <meta name="theme-color" content="#0b0a09">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(clip(desc, 155))}"><meta property="og:image" content="${up}img/atrium.webp">
@@ -51,9 +51,8 @@ ${body}
     <div><h2>تماس با ما</h2><p><a href="tel:+982188989374"><bdi>۰۲۱۸۸۹۸۹۳۷۴</bdi></a><br><a href="mailto:contact@tmoca.com">contact@tmoca.com</a></p><p><a href="https://tmoca.com" target="_blank" rel="noopener">سایت رسمی موزه</a></p></div>
     <div><h2>بخش‌ها</h2><p>${[...NAV.slice(0, 4), NAV2[0]].map(([k, t]) => `<a href="${href(k, up)}">${t}</a>`).join('<br>')}</p></div>
   </div>
-  <p class="fine">این سایت رسمی موزه نیست؛ پیشنهادی غیررسمی از استودیوی وب بلونا برای بازطراحی آن است. متن‌ها با ذکر منبع از tmoca.com آمده‌اند. <a href="https://github.com/bazdaramir/tmoca-concept/blob/main/CREDITS.md" target="_blank" rel="noopener">منبع تصویرها</a></p>
+  <p class="fine">بازسازی سایت موزه، کار بلونا؛ سایت رسمی موزه نیست. متن‌ها با ذکر منبع از tmoca.com آمده‌اند. <a href="https://github.com/bazdaramir/tmoca-concept/blob/main/CREDITS.md" target="_blank" rel="noopener">منبع تصویرها</a></p>
 </footer>
-<p id="concept">کانسپت غیررسمی، بلونا</p>
 </body>
 </html>
 `);
