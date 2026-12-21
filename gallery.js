@@ -1,14 +1,13 @@
 import * as THREE from 'three';
 import { ART } from './art.js';
 
-/* ---------- هندسه‌ی مارپیچ ---------- */
+/* ---------- هندسه‌ی گالری: یک حلقه‌ی کاملا هم‌سطح ---------- */
 export const TAU = Math.PI * 2, DEG = Math.PI / 180;
 export const RI = 4.6, RO = 8.5, RP = 5.85;           // نرده، دیوار، مسیر
-export const DROP = 4.2, EYE = 1.6, CEIL = 3.7, TOP = 5.2;
-const TH_END = 462 * DEG, TH_FLAT = 428 * DEG, TH_RAIL = 414 * DEG;
-export const TH1 = 45 * DEG, STEP = 52 * DEG;
-// ارتفاع کف در هر زاویه؛ کمینه‌ی نرم، پس از TH_FLAT تخت می‌شود
-const fy = th => { const k = 0.12; const m = -k * Math.log(Math.exp(-th / k) + Math.exp(-TH_FLAT / k)); return -(DROP / TAU) * m; };
+export const EYE = 1.6, CEIL = 3.7, TOP = 5.2;
+const TH_END = 358 * DEG, TH_RAIL = 312 * DEG;
+export const TH1 = 45 * DEG, STEP = 40.5 * DEG;
+const fy = () => 0;   // کف هیچ شیب و پله‌ای ندارد
 export const FY = fy;
 export const BOTTOM = fy(TH_END), POOL_Y = BOTTOM - 0.05, POOL_R = 2.3;
 
@@ -177,12 +176,11 @@ export function buildGallery() {
   add(sweep(RI - 0.02, RO + 0.1, CEIL, CEIL + 0.08, 0, TH_END), ceil);
   add(sweep(RI - 0.07, RI + 0.07, -0.44, 0.84, 0, TH_RAIL), rail);
   add(sweep(RI - 0.05, RI + 0.05, 0.92, 0.965, 0, TH_RAIL), wood);
-  add(band(RI + 0.04, TH_END - TAU, TAU, () => BOTTOM - 0.02, th => fy(th) - 0.3), drum);
   add(band(RI, 0, TAU, th => fy(th) + CEIL, () => TOP), drum);
   const wall2 = structural({ color: '#F4EFE6', kind: 'plaster', relief: 0.62, tile: 1.9, bounce: 1.5, side: THREE.DoubleSide });
   const startW = add(new THREE.PlaneGeometry(RO - RI + 0.2, 4.4), drum); startW.position.set((RI + RO) / 2, 2, 0);
   // ستون‌های بتنی دور آتریوم
-  for (const d of [35, 145, 215, 270, 325]) { const c = add(new THREE.BoxGeometry(0.3, TOP - BOTTOM, 0.52), rail), a = d * DEG; c.position.set(Math.cos(a) * 3.95, (TOP + BOTTOM) / 2, Math.sin(a) * 3.95); c.rotation.y = -a; }
+  for (const d of [82, 139, 195, 254, 290]) { const c = add(new THREE.BoxGeometry(0.3, TOP - BOTTOM, 0.52), rail), a = d * DEG; c.position.set(Math.cos(a) * 3.95, (TOP + BOTTOM) / 2, Math.sin(a) * 3.95); c.rotation.y = -a; }
   // دیوار انتها
   const e = TH_END, endW = add(new THREE.PlaneGeometry(RO - RI + 0.2, 3.7), wall2); endW.position.set(Math.cos(e) * (RI + RO) / 2, BOTTOM + 1.84, Math.sin(e) * (RI + RO) / 2); endW.rotation.y = -e;
 
@@ -217,7 +215,7 @@ export function buildGallery() {
       float t=(${(TOP).toFixed(2)}-vW.y)/R.y; vec2 q=vW.xz+R.xz*t; float b=max(abs(q.x),abs(q.y)); float in_=smoothstep(${H}+.35,${H}-.35,b);
       c+=vec3(1.,.78,.5)*(.03+.5*caustic(mod(q*1.1,6.2832)-250.,uTime*.55)+.35*exp(-max(b-${H},0.)*1.6));
       float a=dot(R.xz,R.xz),B=dot(vW.xz,R.xz),C=dot(vW.xz,vW.xz)-${(RI * RI).toFixed(2)}; float tc=(-B+sqrt(max(B*B-a*C,0.)))/max(a,1e-4); vec3 h=vW+R*tc;
-      if(h.y<${TOP.toFixed(1)}){ float th=atan(h.z,h.x); float k=fract((h.y+th/6.28318*${DROP}+20.*${DROP})/${DROP}); float bd=smoothstep(.0,.07,k)*smoothstep(.27,.17,k); float cw=caustic(mod(vec2(th*4.6,h.y)*2.2,6.2832)-250.,uTime*.55); vec3 wl=vec3(.62,.5,.36)*(bd*(.16+.75*cw)+.05+.1*cw); c=mix(wl,c,smoothstep(${(TOP - 1.6).toFixed(1)},${TOP.toFixed(1)},h.y)); }
+      if(h.y<${TOP.toFixed(1)}){ float th=atan(h.z,h.x); float k=fract(h.y/4.2); float bd=smoothstep(.0,.07,k)*smoothstep(.27,.17,k); float cw=caustic(mod(vec2(th*4.6,h.y)*2.2,6.2832)-250.,uTime*.55); vec3 wl=vec3(.62,.5,.36)*(bd*(.16+.75*cw)+.05+.1*cw); c=mix(wl,c,smoothstep(${(TOP - 1.6).toFixed(1)},${TOP.toFixed(1)},h.y)); }
       c=mix(c,vec3(3.4,2.9,2.15),in_); float sun=smoothstep(2.1,.2,length(vW.xz)); vec3 deep=vec3(.012,.018,.017)+vec3(.10,.085,.055)*sun;
       gl_FragColor=vec4((deep+c*F*1.7)*uAtr,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n }` }));
   water.rotation.x = -Math.PI / 2; water.position.y = POOL_Y;

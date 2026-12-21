@@ -1,5 +1,8 @@
 // صفحه‌های HTML را از data/content.json می‌سازد:  node tools/build.mjs
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createHash } from 'node:crypto';
+// شماره‌ی نسخه از روی محتوا، تا مرورگر فایل کهنه را از حافظه نشان ندهد
+const V = f => f + '?v=' + createHash('md5').update(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const D = JSON.parse(fs.readFileSync(root + '/data/content.json', 'utf8')); const { ART } = await import(pathToFileURL(root + '/art.js'));
 const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -32,8 +35,8 @@ function shell({ file, title, desc, body, home = false, head = '' }) {
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Cpath d='M16 4 27 27H5z' fill='%23ffd9a6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap">
-<link rel="stylesheet" href="${up}style.css">
-${head}<script defer src="${up}site.js"></script>
+<link rel="stylesheet" href="${up}${V('style.css')}">
+${head}<script defer src="${up}${V('site.js')}"></script>
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوا</a>
@@ -67,14 +70,14 @@ const evRow = (p, up = '') => `<li data-k="${kind(p)}"><a href="${up}p/${p.id}.h
 /* ---------- خانه ---------- */
 const now = D.exhibitions[0], ev = D.events.filter(p => p.c.includes(124) || p.c.includes(149) || p.c.includes(151)).slice(0, 7);
 shell({ file: 'index.html', home: true, title: 'خانه', desc: 'موزه هنرهای معاصر تهران، یکی از مهم‌ترین مراکز فرهنگی و هنری ایران، با هدف حفظ، نمایش و گسترش هنر مدرن و معاصر.',
-  head: `<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
+  head: `<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","./gallery.js":"./${V('gallery.js')}","./art.js":"./${V('art.js')}","./sound.js":"./${V('sound.js')}"}}</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script type="module" src="main.js"></script>
+<script type="module" src="${V('main.js')}"></script>
 `,
   body: `<div id="stage" aria-hidden="true"><canvas id="gl"></canvas></div><div id="fade" aria-hidden="true"></div>
 <main id="main">
-<section id="walk" aria-label="گالری مارپیچ">
+<section id="walk" aria-label="گالری سه‌بعدی">
   <div id="hero"><h1>موزه هنرهای<br>معاصر تهران</h1><p>همه روزه ۱۰ تا ۱۸، خیابان کارگر شمالی</p><p class="go"><a href="visit.html">برنامه‌ی بازدید</a><a href="#site">رد شدن از گالری</a></p></div>
 </section>
 <div id="site">

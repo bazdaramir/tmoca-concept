@@ -29,8 +29,8 @@ new ResizeObserver(resize).observe(stage); resize();
 
 /* ---------- مسیر دوربین ---------- */
 const pts = [];
-for (let d = 2; d <= 410; d += 12) { const t = d * DEG; pts.push(new THREE.Vector3(Math.cos(t) * RP, FY(t), Math.sin(t) * RP)); }
-for (const [d, r] of [[422, 5.6], [434, 4.85], [443, 4.1], [450, 3.55]]) pts.push(new THREE.Vector3(Math.cos(d * DEG) * r, FY(d * DEG), Math.sin(d * DEG) * r));
+for (let d = 2; d <= 306; d += 9.5) { const t = d * DEG; pts.push(new THREE.Vector3(Math.cos(t) * RP, FY(t), Math.sin(t) * RP)); }
+for (const [d, r] of [[317, 5.62], [328, 5.05], [337, 4.5], [344, 4.15]]) pts.push(new THREE.Vector3(Math.cos(d * DEG) * r, FY(d * DEG), Math.sin(d * DEG) * r));
 const path = new THREE.CatmullRomCurve3(pts, false, 'centripetal'); path.arcLengthDivisions = 1200; const LEN = path.getLength();
 const uTheta = th => { let a = 0, b = 1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; thetaAt(m) < th ? a = m : b = m; } return a; };
 const tmp = new THREE.Vector3();
@@ -52,15 +52,14 @@ function aim(from, x, y, z) { const dx = x - from.x, dy = y - from.y, dz = z - f
 function pathPose(p) {
   const u = P2U(p), th = thetaAt(u); path.getPointAt(u, pose.pos); pose.pos.y += EYE; pose.dist = u * LEN;
   const x = gazeX(th); pose.x = clamp(x, 0, N - 1);
-  // نگاه با سرعت تقریبا ثابت روی دیوار سر می‌خورد؛ نزدیک هر تابلو فقط کمی آرام می‌شود
-  const k = 0.22, gx = x - k * Math.sin(TAU * x) / TAU, tg = TH1 + STEP * gx;
-  let [yaw, pitch] = aim(pose.pos, Math.cos(tg) * RO, FY(tg) + 1.62, Math.sin(tg) * RO);
-  const w = smooth(0.762, 0.94, p);
-  if (w > 0) { const [y2, p2] = aim(pose.pos, 0, POOL_Y, 0); let t = ang(yaw, y2); if (t > 0) t -= TAU; yaw += t * w;   // همیشه از سمت جلو می‌چرخد، نه از پشت سر
-    pitch = lerp(pitch, Math.max(p2, -0.5), w); pitch = lerp(pitch, 61 * DEG, smooth(0.88, 1, p)); }
+  // نگاه همیشه ۴۰ درجه جلوتر روی دیوار است، پس چرخش دوربین دقیقا یکنواخت می‌ماند
+  const tg = th + AHEAD; let [yaw] = aim(pose.pos, Math.cos(tg) * RO, 0, Math.sin(tg) * RO);
+  const w = smooth(0.762, 0.96, p);
+  if (w > 0) { let t = ang(yaw, aim(pose.pos, 0, 0, 0)[0]); if (t > 0) t -= TAU; yaw += t * w; }   // همیشه از سمت جلو می‌چرخد، نه از پشت سر
   // در شروع، تابلو کنار می‌رود تا جای نام موزه باز باشد
-  const h0 = 1 - smooth(0, 0.16, p); if (camera.aspect > 1) yaw -= 0.27 * h0; else pitch -= 0.1 * h0;
-  pose.yaw = yaw; pose.pitch = pitch;
+  if (camera.aspect > 1) yaw -= 0.27 * (1 - smooth(0, 0.16, p));
+  // ارتفاع و زاویه‌ی عمودی دوربین در سراسر مسیر ثابت است: هیچ بالا و پایینی نیست
+  pose.yaw = yaw; pose.pitch = camera.aspect > 1 ? 0 : -0.085;
 }
 
 /* ---------- وضعیت ---------- */
@@ -94,7 +93,7 @@ const walk = $('#walk');
 const track = ScrollTrigger.create({ trigger: walk, start: 'top top', end: 'bottom bottom' });
 // دوربین با فنر میرای بحرانی دنبال اسکرول می‌آید: سرعت همیشه پیوسته است، پس تک‌های چرخ موس و انگشت حس نمی‌شوند.
 // حل دقیق معادله است و به نرخ فریم وابسته نیست.
-const GLIDE = 5.2; let vel = 0;
+const GLIDE = 4.6; let vel = 0;
 function follow(dt) {
   const to = track.progress; if (reduced.matches) { S.p = to; vel = 0; return; }
   const x = S.p - to, c = vel + GLIDE * x, e = Math.exp(-GLIDE * dt); S.p = clamp(to + (x + c * dt) * e); vel = (vel - GLIDE * c * dt) * e;
