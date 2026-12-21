@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خانه | موزه هنرهای معاصر تهران (کانسپت غیررسمی بلونا)</title>
+<meta name="description" content="موزه هنرهای معاصر تهران، یکی از مهم‌ترین مراکز فرهنگی و هنری ایران، با هدف حفظ، نمایش و گسترش هنر مدرن و معاصر.">
+<meta name="theme-color" content="#0b0a09">
+<meta property="og:title" content="خانه"><meta property="og:description" content="موزه هنرهای معاصر تهران، یکی از مهم‌ترین مراکز فرهنگی و هنری ایران، با هدف حفظ، نمایش و گسترش هنر مدرن و معاصر."><meta property="og:image" content="img/atrium.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Cpath d='M16 4 27 27H5z' fill='%23ffd9a6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script type="module" src="main.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header id="head">
+  <a class="mark" href="./" data-top="">موزه هنرهای معاصر تهران</a>
+  <nav class="bar" aria-label="بخش‌های سایت"><a href="works.html">آثار</a><a href="exhibitions.html">نمایشگاه‌ها</a><a href="events.html">رویدادها</a><a href="collections.html">مجموعه‌ها</a><a href="publications.html">انتشارات</a><a href="news.html">اخبار</a><a href="visit.html">بازدید</a><a href="about.html">درباره ما</a></nav>
+  <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">فهرست</button>
+</header>
+<nav id="menu" aria-label="فهرست کامل" inert><div><a href="works.html">آثار</a><a href="exhibitions.html">نمایشگاه‌ها</a><a href="events.html">رویدادها</a><a href="collections.html">مجموعه‌ها</a><a href="publications.html">انتشارات</a><a href="news.html">اخبار</a><a href="visit.html">بازدید</a><a href="about.html">درباره ما</a></div><div class="m2"><a href="artists.html">هنرمندان</a><a href="about.html#garden">باغ مجسمه</a><a href="about.html#cinematheque">سینماتک</a><a href="about.html#library">کتابخانه</a><a href="visit.html#contact">تماس با ما</a></div></nav>
+<div id="stage" aria-hidden="true"><canvas id="gl"></canvas></div><div id="fade" aria-hidden="true"></div>
+<main id="main">
+<section id="walk" aria-label="گالری مارپیچ">
+  <div id="hero"><h1>موزه هنرهای<br>معاصر تهران</h1><p>همه روزه ۱۰ تا ۱۸، خیابان کارگر شمالی</p><p class="go"><a href="visit.html">برنامه‌ی بازدید</a><a href="#site">رد شدن از گالری</a></p></div>
+</section>
+<div id="site">
+  <section class="now">
+    <h2><a href="p/5714.html">جست‌وجوی ایران</a></h2>
+    <div><p class="lead">نمایشگاه «جست‌وجوی ایران» با تمرکز بر آثار گنجینهٔ موزه هنرهای معاصر تهران، به بررسی چگونگی بازنمایی ایران در آثار هنرمندان می‌پردازد. این نمایشگاه با طرح پرسش‌هایی دربارهٔ هویت و تجربهٔ ایرانی، به وجوه گوناگون…</p><p>نمایشگاه «جست‌وجوی ایران» از ۱۰ آبان‌ماه تا ۱۳ آذرماه ۱۴۰۵ برای بازدید عموم دایر است.</p><p class="alert">موزه برای صرفه‌جویی در مصرف انرژی تا پایان جمعه ۴ دی ۱۴۰۵ تعطیل است. <a href="p/6137.html">متن اطلاعیه</a></p></div>
+  </section>
+  <section class="onwall" id="works"><div class="sec"><h2>آثار</h2><a href="works.html">هر ۴۶۳ اثر فهرست‌شده</a></div><div class="hang" tabindex="0" role="region" aria-label="دیوار آثار"><ul><li style="--ar:0.797"><a href="index.html?art=0" data-art="0"><span class="frame"><img src="art/01-faridun.webp" alt="بزم فریدون و کُندرو، نگارگر ناشناس، مکتب تبریز" width="478" height="600" loading="lazy"></span><span class="plate"><b>بزم فریدون و کُندرو</b>نگارگر ناشناس، مکتب تبریز<br>حدود ۱۵۲۵ م.</span></a></li><li style="--ar:1.2644"><a href="index.html?art=1" data-art="1"><span class="frame"><img src="art/02-giverny.webp" alt="منظره‌ای از ژیورنی، کلود مونه" width="759" height="600" loading="lazy"></span><span class="plate"><b>منظره‌ای از ژیورنی</b>کلود مونه<br>۱۸۸۶ م.</span></a></li><li style="--ar:0.64"><a href="index.html?art=2" data-art="2"><span class="frame"><img src="art/03-miremad.webp" alt="بدون عنوان (نستعلیق)، میرعماد الحسنی" width="384" height="600" loading="lazy"></span><span class="plate"><b>بدون عنوان (نستعلیق)</b>میرعماد الحسنی<br>پیش از ۱۰۲۴ ه‍.ق</span></a></li><li style="--ar:0.6609"><a href="index.html?art=3" data-art="3"><span class="frame"><img src="art/04-arzhang.webp" alt="نبرد رستم با ارژنگ دیو، نگارگر ناشناس، مکتب تبریز" width="397" height="600" loading="lazy"></span><span class="plate"><b>نبرد رستم با ارژنگ دیو</b>نگارگر ناشناس، مکتب تبریز<br>حدود ۱۵۲۵ م.</span></a></li><li style="--ar:1.267"><a href="index.html?art=4" data-art="4"><span class="frame"><img src="art/05-gauguin.webp" alt="طبیعت بی‌جان با باسمه‌ی ژاپنی، پل گوگن" width="760" height="600" loading="lazy"></span><span class="plate"><b>طبیعت بی‌جان با باسمه‌ی ژاپنی</b>پل گوگن<br>۱۸۸۹ م.</span></a></li><li style="--ar:0.8076"><a href="index.html?art=5" data-art="5"><span class="frame"><img src="art/06-lautrec.webp" alt="دختری با طره‌ی گیسو، هانری دو تولوز-لوترک" width="485" height="600" loading="lazy"></span><span class="plate"><b>دختری با طره‌ی گیسو</b>هانری دو تولوز-لوترک<br>۱۸۸۹ م.</span></a></li><li style="--ar:0.6945"><a href="index.html?art=6" data-art="6"><span class="frame"><img src="art/07-sohrab.webp" alt="کشتی گرفتن رستم با سهراب، نگارگر ناشناس، مکتب تبریز" width="417" height="600" loading="lazy"></span><span class="plate"><b>کشتی گرفتن رستم با سهراب</b>نگارگر ناشناس، مکتب تبریز<br>حدود ۱۵۲۵ م.</span></a></li><li style="--ar:0.6585"><a href="index.html?art=7" data-art="7"><span class="frame"><img src="art/08-vangogh.webp" alt="در آستانه‌ی ابدیت، ونسان ون‌گوگ" width="395" height="600" loading="lazy"></span><span class="plate"><b>در آستانه‌ی ابدیت</b>ونسان ون‌گوگ<br>۱۸۸۲ م.</span></a></li></ul></div></section>
+  <section class="paper"><div class="sec"><h2>رویدادها</h2><a href="events.html">همه‌ی رویدادها</a></div><ul class="rows"><li data-k="سینماتک"><a href="p/6091.html"><span class="k">سینماتک</span><span class="t">یکی بود یکی نبود</span><span class="d">یکشنبه ۲۹ آذر ۱۴۰۵</span></a></li><li data-k="سینماتک"><a href="p/6033.html"><span class="k">سینماتک</span><span class="t">خون طلایی آمنه</span><span class="d">سه‌شنبه ۱۷ آذر ۱۴۰۵</span></a></li><li data-k="سینماتک"><a href="p/5994.html"><span class="k">سینماتک</span><span class="t">باشو، غریبه کوچک</span><span class="d">یکشنبه ۱۵ آذرماه ۱۴۰۵</span></a></li><li data-k="نشست و کارگاه"><a href="p/5966.html"><span class="k">نشست و کارگاه</span><span class="t">نشست چهارم از سلسله نشست‌های «جستجوی ایران»</span><span class="d">دوشنبه ۹ آذر</span></a></li><li data-k="سینماتک"><a href="p/5963.html"><span class="k">سینماتک</span><span class="t">بی قرار</span><span class="d">شنبه ۱۰ آذر ماه ۱۴۰۵</span></a></li><li data-k="نشست و کارگاه"><a href="p/5959.html"><span class="k">نشست و کارگاه</span><span class="t">چهارمین نشست تخصصی «جست‌وجوی ایران» موضوع: «ایرانی بودن در هنر معاصر»</span><span class="d">دوشنبه ۹ آذر ۱۴۰۵</span></a></li><li data-k="سینماتک"><a href="p/5943.html"><span class="k">سینماتک</span><span class="t">ایران سرای من است</span><span class="d">۷ آذر ۱۴۰۵</span></a></li></ul></section>
+  <section class="photo"><img src="img/atrium.webp" alt="نگاه از پایین به نورگیر و ستون‌های بتنی فضای مرکزی موزه" width="1500" height="1125" loading="lazy"><div><p class="lead">این موزه، با گنجینه‌ای ارزشمند از آثار هنرمندان ایرانی و بین‌المللی، به‌عنوان پلی میان هنر سنتی و معاصر شناخته می‌شود.</p><p><a href="about.html">درباره‌ی موزه</a></p></div></section>
+  <section class="paper duo">
+    <div><h2>کتابخانه</h2><p>مخزنی غنی شامل بیش از ۲۵ هزار جلد کتاب فارسی و لاتین در زمینه‌های معماری، نقاشی، طراحی، ارتباط تصویری، عکاسی، سینما و مجسمه‌سازی.</p><p><a href="about.html#library">ساعت کار و عضویت</a></p></div>
+    <div><h2>انتشارات</h2><ul class="books"><li><a href="p/5826.html">کاتالوگ نمایشگاه «مروری بر آثار و زندگی علی‌اکبر صادقی»</a></li><li><a href="p/5824.html">«شب در شهر» مجموعه داستان کوتاه</a></li><li><a href="p/5822.html">«تکاپوی واژه» مجموعه مقالات ترجمه‌شناسی با نگاهی به شیوه بیان تصویری و ادبی مهدی سحابی</a></li><li><a href="p/5818.html">«تکاپوی معنا» تحلیل نشانه‌شناختی آثار تجسمی مهدی سحابی</a></li></ul><p><a href="publications.html">همه‌ی انتشارات</a></p></div>
+  </section>
+</div>
+</main>
+<div id="progress" aria-hidden="true"><i></i></div>
+<p id="load" role="status">در حال آویختن تابلوها <b>۰٪</b></p>
+<button id="hud" type="button" data-i="-1" tabindex="-1"><b></b><span></span></button>
+<aside id="panel" aria-live="polite" aria-label="برچسب اثر" inert><p id="p-n"></p><h2 id="p-t"></h2><p id="p-m"></p><p id="p-d"></p><p id="p-c"></p><button id="back" type="button">برگشت به مسیر</button></aside>
+<div id="ctl">
+  <button id="sound" type="button" aria-pressed="false" aria-label="روشن کردن صدا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="x" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+  <button id="restart" type="button" aria-label="شروع دوباره از ابتدای گالری"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.3-5.2M5 4.5v4h4"/></svg></button>
+</div>
+<div id="fx" aria-hidden="true"></div>
+<footer id="foot">
+  <div class="f1">
+    <p class="fname">موزه هنرهای<br>معاصر تهران</p>
+    <div><h2>نشانی و بازدید</h2><p>همه روزه از ساعت ۱۰ صبح تا ۱۸ عصر<br>آخرین زمان ورود: ساعت ۱۷</p><p>تهران، خیابان کارگر شمالی، جنب پارک لاله</p></div>
+    <div><h2>تماس با ما</h2><p><a href="tel:+982188989374"><bdi>۰۲۱۸۸۹۸۹۳۷۴</bdi></a><br><a href="mailto:contact@tmoca.com">contact@tmoca.com</a></p><p><a href="https://tmoca.com" target="_blank" rel="noopener">سایت رسمی موزه</a></p></div>
+    <div><h2>بخش‌ها</h2><p><a href="works.html">آثار</a><br><a href="exhibitions.html">نمایشگاه‌ها</a><br><a href="events.html">رویدادها</a><br><a href="collections.html">مجموعه‌ها</a><br><a href="artists.html">هنرمندان</a></p></div>
+  </div>
+  <p class="fine">این سایت رسمی موزه نیست؛ پیشنهادی غیررسمی از استودیوی وب بلونا برای بازطراحی آن است. متن‌ها با ذکر منبع از tmoca.com آمده‌اند. <a href="https://github.com/bazdaramir/tmoca-concept/blob/main/CREDITS.md" target="_blank" rel="noopener">منبع تصویرها</a></p>
+</footer>
+<p id="concept">کانسپت غیررسمی، بلونا</p>
+</body>
+</html>
